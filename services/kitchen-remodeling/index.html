@@ -119,11 +119,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 #services-include .img-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:clamp(48px,7vh,80px)}
 #services-include .img-grid figure{position:relative;aspect-ratio:4/3;overflow:hidden;background:#101010;margin:0}
 #services-include .img-grid figure:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
-#services-include .img-grid figure:last-child{grid-column:span 3;aspect-ratio:21/9}
 #services-include .img-grid img{width:100%;height:100%;object-fit:cover}
+#services-include .img-grid figure:first-child img{position:absolute;inset:0}
 #services-include .img-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:36px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.62));color:#fff;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-@media (max-width:899px){#services-include .svc-grid{grid-template-columns:1fr}#services-include .svc-card:nth-child(odd){padding-right:0;border-right:0}#services-include .svc-card:nth-child(even){padding-left:0}#services-include .img-grid{grid-template-columns:1fr 1fr}#services-include .img-grid figure:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:16/10}#services-include .img-grid figure:last-child{grid-column:span 2;aspect-ratio:16/10}}
-@media (max-width:560px){#services-include .img-grid{grid-template-columns:1fr}#services-include .img-grid figure:first-child,#services-include .img-grid figure:last-child{grid-column:auto;aspect-ratio:4/3}}
+@media (max-width:899px){#services-include .svc-grid{grid-template-columns:1fr}#services-include .svc-card:nth-child(odd){padding-right:0;border-right:0}#services-include .svc-card:nth-child(even){padding-left:0}#services-include .img-grid{grid-template-columns:1fr 1fr}#services-include .img-grid figure:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:16/10}}
+@media (max-width:560px){#services-include .img-grid{grid-template-columns:1fr}#services-include .img-grid figure:first-child{grid-column:auto;aspect-ratio:4/3}}
 
 #process .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px var(--space-2);margin-top:12px}
 #process .step{padding-top:28px;border-top:1px solid color-mix(in oklab,var(--color-3) 28%,transparent)}
@@ -290,7 +290,7 @@ button,input,select,textarea{font:inherit;color:inherit}
     </div>
   </div>
   <figure class="hero-media">
-    <img src="../../img/kitchen/Imagen%20de%20ChatGPT%207%20dic%202026%2C%2011_34_15%20a.m-8.png" width="1400" height="933" alt="Grand remodeled kitchen with a marble island, plaster range hood and white cabinetry">
+    <img src="../../img/kitchen/Imagen%20de%20ChatGPT%207%20dic%202026%2C%2011_34_15%20a.m-8.jpg" width="1400" height="933" alt="Grand remodeled kitchen with a marble island, plaster range hood and white cabinetry">
   </figure>
 </section>
 
@@ -336,43 +336,63 @@ button,input,select,textarea{font:inherit;color:inherit}
   </div>
   <div class="img-grid" aria-label="Kitchen remodeling projects">
     <figure>
-      <img src="../../img/kitchen/Imagen%20de%20ChatGPT%207%20dic%202026%2C%2011_34_09%20a.m-1.png" width="1200" height="900" alt="White shaker kitchen with a wood island, brass pendants and marble counters" loading="lazy">
-      <figcaption>White shaker</figcaption>
+      <img src="../../img/reales/cocina/WhatsApp%20Image%202026-12-10%20at%2010.53.57%20AM%20%281%29.jpeg" width="924" height="2000" alt="White shaker kitchen with a quartz peninsula, glass pendant lights and a sage tile backsplash" loading="lazy">
+      <figcaption>Island bar</figcaption>
     </figure>
     <figure>
-      <img src="../../img/kitchen/Imagen%20de%20ChatGPT%207%20dic%202026%2C%2011_34_11%20a.m-3.png" width="900" height="675" alt="Walnut kitchen with a gray marble waterfall island" loading="lazy">
-      <figcaption>Walnut</figcaption>
+      <img src="../../img/reales/cocina/WhatsApp%20Image%202026-12-10%20at%2010.53.57%20AM%20%282%29.jpeg" width="934" height="2000" alt="White shaker base cabinets with brass pulls, floating wood shelves and wood-look plank floor" loading="lazy">
+      <figcaption>Brass hardware</figcaption>
     </figure>
     <figure>
-      <img src="../../img/kitchen/Imagen%20de%20ChatGPT%207%20dic%202026%2C%2011_34_17%20a.m-10.png" width="900" height="675" alt="Evening kitchen with a black island and marble countertop" loading="lazy">
-      <figcaption>Evening</figcaption>
-    </figure>
-    <figure>
-      <img src="../../img/kitchen/Imagen%20de%20ChatGPT%207%20dic%202026%2C%2011_34_13%20a.m-6.png" width="900" height="675" alt="White kitchen with a gray island, gold faucet and leather stools" loading="lazy">
-      <figcaption>Island</figcaption>
-    </figure>
-    <figure>
-      <img src="../../img/kitchen/Imagen%20de%20ChatGPT%207%20dic%202026%2C%2011_34_14%20a.m-7.png" width="900" height="675" alt="Farmhouse kitchen with wood beams, a farmhouse sink and open shelves" loading="lazy">
-      <figcaption>Farmhouse</figcaption>
-    </figure>
-    <figure>
-      <img src="../../img/kitchen/Imagen%20de%20ChatGPT%207%20dic%202026%2C%2011_34_11%20a.m-4.png" width="900" height="675" alt="Open kitchen with white cabinets, a wood hood and a view into the dining room" loading="lazy">
+      <img src="../../img/reales/cocina/WhatsApp%20Image%202026-12-10%20at%2010.53.57%20AM%20%283%29.jpeg" width="1080" height="1350" alt="Open kitchen with white cabinets, butcher block counters and a staircase to a loft" loading="lazy">
       <figcaption>Open plan</figcaption>
     </figure>
     <figure>
-      <img src="../../img/kitchen/Imagen%20de%20ChatGPT%207%20dic%202026%2C%2011_34_10%20a.m-2.png" width="900" height="675" alt="Gray shaker kitchen with a white island and black hardware" loading="lazy">
+      <img src="../../img/reales/cocina/WhatsApp%20Image%202026-12-10%20at%2010.53.57%20AM%20%285%29.jpeg" width="934" height="2000" alt="Stainless range hood over a blue range with a pot filler and a floral mosaic backsplash" loading="lazy">
+      <figcaption>Range wall</figcaption>
+    </figure>
+    <figure>
+      <img src="../../img/reales/cocina/WhatsApp%20Image%202026-12-10%20at%2010.53.57%20AM%20%287%29.jpeg" width="934" height="2000" alt="Long white kitchen with under-cabinet lighting, a farmhouse sink and wood-look floor" loading="lazy">
+      <figcaption>Under-cabinet light</figcaption>
+    </figure>
+    <figure>
+      <img src="../../img/kitchen/Imagen%20de%20ChatGPT%207%20dic%202026%2C%2011_34_09%20a.m-1.jpg" width="1200" height="900" alt="White shaker kitchen with a wood island, brass pendants and marble counters" loading="lazy">
+      <figcaption>White shaker</figcaption>
+    </figure>
+    <figure>
+      <img src="../../img/kitchen/Imagen%20de%20ChatGPT%207%20dic%202026%2C%2011_34_11%20a.m-3.jpg" width="900" height="675" alt="Walnut kitchen with a gray marble waterfall island" loading="lazy">
+      <figcaption>Walnut</figcaption>
+    </figure>
+    <figure>
+      <img src="../../img/kitchen/Imagen%20de%20ChatGPT%207%20dic%202026%2C%2011_34_17%20a.m-10.jpg" width="900" height="675" alt="Evening kitchen with a black island and marble countertop" loading="lazy">
+      <figcaption>Evening</figcaption>
+    </figure>
+    <figure>
+      <img src="../../img/kitchen/Imagen%20de%20ChatGPT%207%20dic%202026%2C%2011_34_13%20a.m-6.jpg" width="900" height="675" alt="White kitchen with a gray island, gold faucet and leather stools" loading="lazy">
+      <figcaption>Island</figcaption>
+    </figure>
+    <figure>
+      <img src="../../img/kitchen/Imagen%20de%20ChatGPT%207%20dic%202026%2C%2011_34_14%20a.m-7.jpg" width="900" height="675" alt="Farmhouse kitchen with wood beams, a farmhouse sink and open shelves" loading="lazy">
+      <figcaption>Farmhouse</figcaption>
+    </figure>
+    <figure>
+      <img src="../../img/kitchen/Imagen%20de%20ChatGPT%207%20dic%202026%2C%2011_34_11%20a.m-4.jpg" width="900" height="675" alt="Open kitchen with white cabinets, a wood hood and a view into the dining room" loading="lazy">
+      <figcaption>Open plan</figcaption>
+    </figure>
+    <figure>
+      <img src="../../img/kitchen/Imagen%20de%20ChatGPT%207%20dic%202026%2C%2011_34_10%20a.m-2.jpg" width="900" height="675" alt="Gray shaker kitchen with a white island and black hardware" loading="lazy">
       <figcaption>Gray shaker</figcaption>
     </figure>
     <figure>
-      <img src="../../img/kitchen/Imagen%20de%20ChatGPT%207%20dic%202026%2C%2011_34_16%20a.m-9.png" width="900" height="675" alt="White L-shaped kitchen with a gray subway tile backsplash" loading="lazy">
+      <img src="../../img/kitchen/Imagen%20de%20ChatGPT%207%20dic%202026%2C%2011_34_16%20a.m-9.jpg" width="900" height="675" alt="White L-shaped kitchen with a gray subway tile backsplash" loading="lazy">
       <figcaption>Backsplash</figcaption>
     </figure>
     <figure>
-      <img src="../../img/kitchen/Imagen%20de%20ChatGPT%207%20dic%202026%2C%2011_34_12%20a.m-5.png" width="900" height="675" alt="Compact white kitchen with black hardware and a subway tile backsplash" loading="lazy">
+      <img src="../../img/kitchen/Imagen%20de%20ChatGPT%207%20dic%202026%2C%2011_34_12%20a.m-5.jpg" width="900" height="675" alt="Compact white kitchen with black hardware and a subway tile backsplash" loading="lazy">
       <figcaption>Compact</figcaption>
     </figure>
     <figure>
-      <img src="../../img/kitchen/Imagen%20de%20ChatGPT%207%20dic%202026%2C%2011_34_15%20a.m-8.png" width="900" height="675" alt="Grand kitchen with a plaster hood, marble counters and linen stools" loading="lazy">
+      <img src="../../img/kitchen/Imagen%20de%20ChatGPT%207%20dic%202026%2C%2011_34_15%20a.m-8.jpg" width="900" height="675" alt="Grand kitchen with a plaster hood, marble counters and linen stools" loading="lazy">
       <figcaption>Range hood</figcaption>
     </figure>
   </div>

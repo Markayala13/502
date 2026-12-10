@@ -1,0 +1,4 @@
+.vercel
+
+# raw WhatsApp exports; the site uses the encoded copies in video/
+img/videos/

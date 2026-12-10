@@ -239,6 +239,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   #opening .op-room__strip { width: 16%; height: 40%; }
   #opening .op-room__badge { width: 40px; height: 40px; }
   #opening .op-night { --hero-pos: center center; padding-top: calc(var(--space-1) + 28px); padding-bottom: 36px; }
+  #opening .op-night__bg { background-image: url("video/hero-mobile-poster.jpg"); }
   #opening .op-night__shade { background: radial-gradient(ellipse 120% 78% at 50% 42%, rgba(0, 0, 0, 0.64) 0%, rgba(0, 0, 0, 0.46) 48%, rgba(0, 0, 0, 0.34) 100%); }
   #opening .op-night__title { font-size: clamp(38px, 11vw, 56px); max-width: 9.4em; }
   #opening .op-night__media { grid-column: 1; grid-row: auto; margin: 0 var(--space-2); width: 64%; }
@@ -432,7 +433,23 @@ button, input, select, textarea { font: inherit; color: inherit; }
 #try .tr-stage { grid-column: 2 / 4; grid-row: 1; position: relative; border-left: 1px solid var(--color-2); min-height: min(78vh, 760px); }
 #try .tr-strip { position: absolute; left: 0; bottom: 0; width: 7%; height: 40%; background: linear-gradient(to top, var(--color-4) 30%, transparent); }
 #try .tr-media { position: absolute; left: 7%; right: 0; top: clamp(64px, 12vh, 130px); bottom: 0; margin: 0; overflow: hidden; background: var(--color-5); }
-#try .tr-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; }
+#try .tr-reel { background: #0e0e0e; }
+#try .tr-reel__track { display: flex; gap: 10px; height: 100%; padding: 0; margin: 0; list-style: none; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; scrollbar-width: none; }
+#try .tr-reel__track::-webkit-scrollbar { display: none; }
+#try .tr-reel__slide { position: relative; flex: 0 0 auto; height: 100%; aspect-ratio: 9 / 16; margin: 0; overflow: hidden; background: #181818; scroll-snap-align: start; cursor: pointer; opacity: .42; transition: opacity .6s cubic-bezier(.3, .7, .2, 1); }
+#try .tr-reel__slide.is-current, #try .tr-reel__slide.is-visible { opacity: 1; }
+#try .tr-reel__slide video { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transition: transform 1.2s cubic-bezier(.3, .7, .2, 1); }
+#try .tr-reel__slide.is-visible video { transform: scale(1); }
+#try .tr-reel__slide figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 18px 18px; background: linear-gradient(transparent, rgba(0, 0, 0, .66)); color: #fff; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; pointer-events: none; }
+#try .tr-reel__slide figcaption span { display: block; margin-bottom: 4px; color: rgba(255, 255, 255, .6); font-size: 11px; }
+#try .tr-reel__bar { position: absolute; left: 0; top: 0; z-index: 1; width: 100%; height: 3px; background: var(--color-4); transform: scaleX(var(--p, 0)); transform-origin: 0 50%; pointer-events: none; }
+#try .tr-reel__ui { position: absolute; right: 16px; bottom: 16px; z-index: 2; display: flex; align-items: center; gap: 8px; }
+#try .tr-reel__count { margin-right: 8px; padding: 0 12px; height: 44px; display: inline-flex; align-items: center; background: rgba(14, 14, 14, .55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #fff; font-size: 12px; letter-spacing: .14em; font-variant-numeric: tabular-nums; }
+#try .tr-reel__btn { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 1px solid rgba(255, 255, 255, .7); border-radius: 0; background: rgba(14, 14, 14, .55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #fff; cursor: pointer; transition: background .25s, border-color .25s, color .25s; }
+#try .tr-reel__btn svg { width: 18px; height: 18px; }
+#try .tr-reel__btn:focus-visible, #try .tr-reel__slide:focus-visible { outline: 2px solid var(--color-4); outline-offset: -2px; }
+@media (hover: hover) { #try .tr-reel__btn:hover { background: var(--color-4); border-color: var(--color-4); } #try .tr-reel__slide:hover { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #try .tr-reel__track { scroll-behavior: auto; } #try .tr-reel__slide, #try .tr-reel__slide video { transition: none; transform: none; } }
 #try .tr-days { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: subgrid; border-top: 1px solid var(--color-2); }
 #try .tr-day { position: relative; padding: clamp(28px, 5vh, 52px) var(--space-2) clamp(40px, 8vh, 80px); display: grid; gap: 14px; align-content: start; }
 #try .tr-day + .tr-day { border-left: 1px solid var(--color-2); }
@@ -444,6 +461,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   #try .tr-intro { padding-bottom: 32px; }
   #try .tr-stage { grid-column: 1; grid-row: 2; border-left: 0; min-height: 0; height: 118vw; }
   #try .tr-media { top: 0; left: 12%; }
+  #try .tr-reel__ui { right: 12px; top: 14px; bottom: auto; }
+  #try .tr-reel__count { margin-right: 4px; }
   #try .tr-strip { width: 12%; }
   #try .tr-days { grid-column: 1; grid-row: 3; grid-template-columns: 1fr; }
   #try .tr-day + .tr-day { border-left: 0; border-top: 1px solid var(--color-2); }
@@ -918,7 +937,8 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   
   <div class="op-night">
     <div class="op-night__bg" aria-hidden="true">
-      <video class="op-night__video" autoplay muted loop playsinline preload="auto" poster="video/hero-poster.jpg?v=2" disablepictureinpicture disableremoteplayback tabindex="-1">
+      <video class="op-night__video" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1">
+        <source src="video/hero-mobile.mp4" type="video/mp4" media="(max-width: 899px)">
         <source src="video/14807046_3840_2160_25fps.mp4" type="video/mp4">
       </video>
       <span class="op-night__shade"></span>
@@ -963,7 +983,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <p class="m-text rm-room__text">Bespoke cabinetry, premium countertops, and artisan finishes for a kitchen remodeled around how you cook and gather.</p>
       <a class="m-link m-text rm-room__link" href="services/kitchen-remodeling/">Open Kitchen Remodeling page →</a>
       <span class="rm-room__strip" aria-hidden="true"></span>
-      <div class="rm-room__media"><img src="img/kitchen/Imagen%20de%20ChatGPT%207%20dic%202026%2C%2011_34_15%20a.m-8.png" width="1448" height="1086" alt="White kitchen with a marble island, gold pendants and a plaster range hood" loading="lazy"></div>
+      <div class="rm-room__media"><img src="img/kitchen/Imagen%20de%20ChatGPT%207%20dic%202026%2C%2011_34_15%20a.m-8.jpg" width="1448" height="1086" alt="White kitchen with a marble island, gold pendants and a plaster range hood" loading="lazy"></div>
     </article>
     <article class="rm-col rm-room">
       <h3 class="m-text-2 rm-room__title"><a href="services/bathroom-renovation/" style="color:inherit;text-decoration:none">Bathroom Renovation</a></h3>
@@ -971,7 +991,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <p class="m-text rm-room__text">Luxury fixtures, heated floors, and spa-inspired design for bathrooms that feel calm, durable and completely renewed.</p>
       <a class="m-link m-text rm-room__link" href="services/bathroom-renovation/">Open Bathroom Renovation page →</a>
       <span class="rm-room__strip" aria-hidden="true"></span>
-      <div class="rm-room__media"><img src="img/bathroom/Imagen%20de%20ChatGPT%207%20dic%202026%2C%2011_49_06%20a.m-5.png" width="1448" height="1086" alt="Spa bathroom with a freestanding tub, marble tile and a light wood vanity" loading="lazy"></div>
+      <div class="rm-room__media"><img src="img/bathroom/Imagen%20de%20ChatGPT%207%20dic%202026%2C%2011_49_06%20a.m-5.jpg" width="1448" height="1086" alt="Spa bathroom with a freestanding tub, marble tile and a light wood vanity" loading="lazy"></div>
     </article>
     <article class="rm-col rm-room">
       <h3 class="m-text-2 rm-room__title"><a href="services/basement-finishing/" style="color:inherit;text-decoration:none">Basement Finishing</a></h3>
@@ -979,7 +999,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <p class="m-text rm-room__text">Fully finished living spaces, home theaters, and guest suites that turn unused square footage into rooms you use every day.</p>
       <a class="m-link m-text rm-room__link" href="services/basement-finishing/">Open Basement Finishing page →</a>
       <span class="rm-room__strip" aria-hidden="true"></span>
-      <div class="rm-room__media"><img src="img/basment/Cozy%20Modern%20Basement%20Lounge%20and%20Bar-5.png" width="1448" height="1086" alt="Finished basement lounge with a stone fireplace, sectional and a wet bar" loading="lazy"></div>
+      <div class="rm-room__media"><img src="img/basment/Cozy%20Modern%20Basement%20Lounge%20and%20Bar-5.jpg" width="1448" height="1086" alt="Finished basement lounge with a stone fireplace, sectional and a wet bar" loading="lazy"></div>
     </article>
     <article class="rm-col rm-room">
       <h3 class="m-text-2 rm-room__title"><a href="services/outdoor-living/" style="color:inherit;text-decoration:none">Outdoor Living</a></h3>
@@ -987,7 +1007,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <p class="m-text rm-room__text">Composite decking, patios, and outdoor kitchens designed for entertaining and everyday outdoor living.</p>
       <a class="m-link m-text rm-room__link" href="services/outdoor-living/">Open Outdoor Living page →</a>
       <span class="rm-room__strip" aria-hidden="true"></span>
-      <div class="rm-room__media"><img src="img/outdoor/Imagen%20de%20ChatGPT%207%20dic%202026%2C%2012_06_52%20p.m-10.png" width="1448" height="1086" alt="Covered outdoor pavilion at dusk with a kitchen, dining table and stone fireplace" loading="lazy"></div>
+      <div class="rm-room__media"><img src="img/outdoor/Imagen%20de%20ChatGPT%207%20dic%202026%2C%2012_06_52%20p.m-10.jpg" width="1448" height="1086" alt="Covered outdoor pavilion at dusk with a kitchen, dining table and stone fireplace" loading="lazy"></div>
     </article>
     <article class="rm-col rm-room">
       <h3 class="m-text-2 rm-room__title"><a href="services/siding-installation/" style="color:inherit;text-decoration:none">Siding Installation</a></h3>
@@ -995,7 +1015,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <p class="m-text rm-room__text">Premium siding materials and expert craftsmanship for curb appeal and lasting protection.</p>
       <a class="m-link m-text rm-room__link" href="services/siding-installation/">Open Siding Installation page →</a>
       <span class="rm-room__strip" aria-hidden="true"></span>
-      <div class="rm-room__media"><img src="img/siding/Modern%20Farmhouse%20with%20Dark%20Accents-8.png" width="1448" height="1086" alt="White farmhouse with black windows, a dark garage door and a wood-column porch" loading="lazy"></div>
+      <div class="rm-room__media"><img src="img/siding/Modern%20Farmhouse%20with%20Dark%20Accents-8.jpg" width="1448" height="1086" alt="White farmhouse with black windows, a dark garage door and a wood-column porch" loading="lazy"></div>
     </article>
     <div class="rm-col rm-end">
       <h3 class="m-text-2">Ready to remodel?</h3>
@@ -1095,7 +1115,21 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
   <div class="tr-stage">
     <span class="tr-strip" aria-hidden="true"></span>
-    <figure class="tr-media"><img src="img/why-detail.jpg?v=1" width="864" height="1152" alt="Close-up of a marble countertop with gold veining, walnut cabinetry and a brass pull" loading="lazy" data-8b-motion="switchOn"></figure>
+    <div class="tr-media tr-reel" role="region" aria-roledescription="carousel" aria-label="Project walkthrough videos">
+      <div class="tr-reel__track" data-8b-motion="switchOn">
+        <figure class="tr-reel__slide" aria-roledescription="slide" aria-label="1 of 6"><span class="tr-reel__bar" aria-hidden="true"></span><video muted loop playsinline preload="none" poster="video/why/why-1.jpg" disablepictureinpicture disableremoteplayback aria-label="Walkthrough of a remodeled kitchen with navy lower cabinets, wood uppers and hardwood floors"><source src="video/why/why-1.mp4" type="video/mp4"></video><figcaption><span>01</span>Kitchen remodel</figcaption></figure>
+        <figure class="tr-reel__slide" aria-roledescription="slide" aria-label="2 of 6"><span class="tr-reel__bar" aria-hidden="true"></span><video muted loop playsinline preload="none" poster="video/why/why-2.jpg" disablepictureinpicture disableremoteplayback aria-label="Walkthrough of a primary bathroom with cherry cabinetry, a freestanding tub and a tiled shower"><source src="video/why/why-2.mp4" type="video/mp4"></video><figcaption><span>02</span>Primary bath</figcaption></figure>
+        <figure class="tr-reel__slide" aria-roledescription="slide" aria-label="3 of 6"><span class="tr-reel__bar" aria-hidden="true"></span><video muted loop playsinline preload="none" poster="video/why/why-3.jpg" disablepictureinpicture disableremoteplayback aria-label="Walkthrough of a finished basement with a wet bar, fireplace wall and open lounge"><source src="video/why/why-3.mp4" type="video/mp4"></video><figcaption><span>03</span>Finished basement</figcaption></figure>
+        <figure class="tr-reel__slide" aria-roledescription="slide" aria-label="4 of 6"><span class="tr-reel__bar" aria-hidden="true"></span><video muted loop playsinline preload="none" poster="video/why/why-4.jpg" disablepictureinpicture disableremoteplayback aria-label="Walkthrough of a bathroom with a light wood double vanity and a marble walk-in shower"><source src="video/why/why-4.mp4" type="video/mp4"></video><figcaption><span>04</span>Marble shower</figcaption></figure>
+        <figure class="tr-reel__slide" aria-roledescription="slide" aria-label="5 of 6"><span class="tr-reel__bar" aria-hidden="true"></span><video muted loop playsinline preload="none" poster="video/why/why-5.jpg" disablepictureinpicture disableremoteplayback aria-label="Walkthrough of a sage green bathroom with a marble tub surround and a wood vanity"><source src="video/why/why-5.mp4" type="video/mp4"></video><figcaption><span>05</span>Guest bath</figcaption></figure>
+        <figure class="tr-reel__slide" aria-roledescription="slide" aria-label="6 of 6"><span class="tr-reel__bar" aria-hidden="true"></span><video muted loop playsinline preload="none" poster="video/why/why-6.jpg" disablepictureinpicture disableremoteplayback aria-label="Walkthrough of a bathroom with a freestanding tub, a glass shower and a wood vanity"><source src="video/why/why-6.mp4" type="video/mp4"></video><figcaption><span>06</span>Spa bath</figcaption></figure>
+      </div>
+      <div class="tr-reel__ui">
+        <span class="tr-reel__count" aria-live="polite"><span class="tr-reel__now">01</span>&nbsp;/&nbsp;06</span>
+        <button class="tr-reel__btn" type="button" data-dir="-1" aria-label="Previous video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="tr-reel__btn" type="button" data-dir="1" aria-label="Next video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
   </div>
   <ol class="tr-days" data-8b-items=":scope > li" data-8b-fixed="3">
     <li class="tr-day" data-8b-motion="rule"><h3 class="m-text-2 tr-day__name">Since 2009</h3><p class="m-text">More than fifteen years remodeling homes across the Greater Indianapolis Area.</p></li>
@@ -1405,6 +1439,76 @@ motionKit.scene('makers', () => {
     motionKit.set(name, { '--makers-wide': (span(700) / span(300)).toFixed(4) });
   }));
 });
+</script>
+<script data-8b-part="scene-script:try-reel">
+(() => {
+  const reel = document.querySelector('#try .tr-reel');
+  if (!reel) return;
+  const track = reel.querySelector('.tr-reel__track');
+  const slides = [...track.querySelectorAll('.tr-reel__slide')];
+  const now = reel.querySelector('.tr-reel__now');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const pad = i => String(i + 1).padStart(2, '0');
+  const ADVANCE_MS = 7000;
+  let lead = 0, inView = false, hold = false, timer = 0;
+
+  const atEnd = () => track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
+  const go = i => {
+    const n = slides.length;
+    i = (i + n) % n;
+    track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: still.matches ? 'auto' : 'smooth' });
+  };
+  const step = dir => {
+    if (dir > 0 && atEnd()) return go(0);
+    if (dir < 0 && track.scrollLeft <= 4) return go(slides.length - 1);
+    go(lead + dir);
+  };
+  const sync = () => {
+    const x = track.scrollLeft, base = slides[0].offsetLeft;
+    lead = slides.reduce((best, s, i) => Math.abs(s.offsetLeft - base - x) < Math.abs(slides[best].offsetLeft - base - x) ? i : best, 0);
+    const shown = atEnd() ? slides.length - 1 : lead;
+    slides.forEach((s, i) => s.classList.toggle('is-current', i === lead));
+    now.textContent = pad(shown);
+  };
+  let raf = 0;
+  track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); }, { passive: true });
+
+  const restart = () => {
+    clearInterval(timer);
+    if (still.matches) return;
+    timer = setInterval(() => { if (inView && !hold && !document.hidden) step(1); }, ADVANCE_MS);
+  };
+  reel.querySelectorAll('.tr-reel__btn').forEach(b => b.addEventListener('click', () => { step(Number(b.dataset.dir)); restart(); }));
+  reel.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); restart(); }
+  });
+  ['pointerenter', 'focusin'].forEach(t => reel.addEventListener(t, () => { hold = true; }));
+  ['pointerleave', 'focusout'].forEach(t => reel.addEventListener(t, () => { hold = false; restart(); }));
+  ['pointerdown', 'wheel', 'touchstart'].forEach(t => track.addEventListener(t, restart, { passive: true }));
+
+  const play = v => { const p = v.play(); if (p) p.catch(() => {}); };
+  slides.forEach(s => {
+    const v = s.querySelector('video');
+    const bar = s.querySelector('.tr-reel__bar');
+    v.muted = true;
+    v.addEventListener('timeupdate', () => { if (v.duration) bar.style.setProperty('--p', (v.currentTime / v.duration).toFixed(4)); });
+    s.addEventListener('click', () => {
+      if (v.paused) { delete s.dataset.paused; play(v); } else { s.dataset.paused = ''; v.pause(); }
+    });
+  });
+
+  const seen = new IntersectionObserver(entries => entries.forEach(e => {
+    const s = e.target, v = s.querySelector('video');
+    const visible = e.intersectionRatio >= 0.6;
+    s.classList.toggle('is-visible', visible);
+    if (visible && !still.matches && !('paused' in s.dataset)) play(v); else if (!visible) v.pause();
+  }), { threshold: [0, 0.6, 1] });
+  slides.forEach(s => seen.observe(s));
+  new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { threshold: 0.3 }).observe(reel);
+
+  sync();
+  restart();
+})();
 </script>
 <script data-8b-part="scene-script:repairs">
 motionKit.scene('repairs', () => {
